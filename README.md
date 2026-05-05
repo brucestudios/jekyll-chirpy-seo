@@ -1,76 +1,82 @@
-# Jekyll Toolbox
+# File Sorter CLI
 
-A collection of useful scripts for maintaining Jekyll sites.
+A command-line tool to organize files in a directory into subfolders by file type (extension).
 
 ## Features
 
-- **Link Checker**: Verify internal and external links in your generated Jekyll site.
-- **Sitemap Generator**: Create a sitemap.xml file for your Jekyll site.
-- **More to come**...
+- Automatically categorizes files into folders like Images, Documents, Spreadsheets, etc.
+- Handles files without extensions (placed in `no_extension` folder).
+- Dry-run mode to preview changes without moving files.
+- Avoids overwriting existing files by appending a counter.
+- Easy to use with sensible defaults.
 
 ## Installation
 
-Clone this repository and make the scripts executable:
+### Via pip
 
 ```bash
-git clone https://github.com/brucestudios/jekyll-toolbox.git
-cd jekyll-toolbox
-chmod +x jekyll-toolbox.sh
+pip install file-sorter-cli
+```
+
+### From source
+
+```bash
+git clone https://github.com/brucestudios/file-sorter.git
+cd file-sorter
+pip install .
 ```
 
 ## Usage
 
-Run the main script with a command:
+Basic usage:
 
 ```bash
-./jekyll-toolbox.sh <command> [options]
+file-sorter /path/to/directory
 ```
 
-### Available Commands
+Options:
 
-- `check-links`: Check for broken links in the generated site.
-- `generate-sitemap`: Generate a sitemap for the site.
+- `--dry-run`: Show what would be done without moving files.
+- `--no-folders`: Do not create folders; just print the category for each file.
 
-### Examples
-
-Check links in the default `_site` directory:
+Example:
 
 ```bash
-./jekyll-toolbox.sh check-links
+# Sort files in the current directory
+file-sorter
+
+# Sort files in ~/Downloads with a dry run first
+file-sorter ~/Downloads --dry-run
+
+# Just see categories without creating folders
+file-sorter ~/Desktop --no-folders
 ```
 
-Check links in a custom directory:
+## Categories
 
-```bash
-./jekyll-toolbox.sh check-links --dir ./my-site/_site
-```
+The tool recognizes the following file types:
 
-Generate a sitemap:
-
-```bash
-./jekyll-toolbox.sh generate-sitemap --url https://example.com --dir ./_site
-```
-
-## Script Details
-
-### jekyll-toolbox.sh
-
-The main entry point for the toolbox. It delegates to subcommands.
-
-#### check-links
-
-Scans HTML files in the Jekyll site output (default: `_site`) for:
-- Internal links (relative paths) that point to non-existent files.
-- External links (http/https) that return non-200 status codes (optional, requires curl).
-
-#### generate-sitemap
-
-Generates a sitemap.xml file from HTML files in the site directory, using the last modification time of each file.
-
-## Contributing
-
-Feel free to submit issues and pull requests!
+- **Images**: jpg, jpeg, png, gif, bmp, tiff, webp, svg
+- **Documents**: pdf, doc, docx, txt, rtf, odt, md, markdown
+- **Spreadsheets**: xls, xlsx, csv
+- **Presentations**: ppt, pptx, odp
+- **Archives**: zip, rar, 7z, tar, gz, bz2, xz
+- **Audio**: mp3, wav, flac, aac, ogg, m4a
+- **Video**: mp4, mkv, avi, mov, wmv, flv, webm
+- **Code**: py, js, ts, html, css, java, c, cpp, h, cs, php, rb, go, rs, sh, json, xml, yaml, yml
+- **Fonts**: ttf, otf, woff, woff2
+- **Executables**: exe, msi, app
+- **Other**: Any extension not listed above
+- **no_extension**: Files without an extension
 
 ## License
 
-MIT © 2026 Bruce Fang
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## Author
+
+Bruce Fang
