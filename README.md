@@ -1,82 +1,64 @@
-# File Sorter CLI
+# Jekyll Content Optimizer
 
-A command-line tool to organize files in a directory into subfolders by file type (extension).
+A CLI tool to optimize Jekyll site content including images, HTML, CSS, and JavaScript.
 
 ## Features
 
-- Automatically categorizes files into folders like Images, Documents, Spreadsheets, etc.
-- Handles files without extensions (placed in `no_extension` folder).
-- Dry-run mode to preview changes without moving files.
-- Avoids overwriting existing files by appending a counter.
-- Easy to use with sensible defaults.
+- Image compression and format conversion
+- HTML minification
+- CSS and JavaScript minification
+- Asset fingerprinting for cache busting
+- Jekyll integration via plugins or command line
 
 ## Installation
 
-### Via pip
-
 ```bash
-pip install file-sorter-cli
-```
-
-### From source
-
-```bash
-git clone https://github.com/brucestudios/file-sorter.git
-cd file-sorter
-pip install .
+pip install jekyll-content-optimizer
 ```
 
 ## Usage
 
-Basic usage:
-
 ```bash
-file-sorter /path/to/directory
+# Optimize entire site
+jekyll-content-optimizer optimize --source ./_site --output ./_site-optimized
+
+# Watch for changes and optimize incrementally
+jekyll-content-optimizer watch --source ./_site --output ./_site-optimized
 ```
 
-Options:
+## Development
 
-- `--dry-run`: Show what would be done without moving files.
-- `--no-folders`: Do not create folders; just print the category for each file.
-
-Example:
+### Setup
 
 ```bash
-# Sort files in the current directory
-file-sorter
+# Clone the repository
+git clone https://github.com/brucestudios/jekyll-content-optimizer.git
+cd jekyll-content-optimizer
 
-# Sort files in ~/Downloads with a dry run first
-file-sorter ~/Downloads --dry-run
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate
 
-# Just see categories without creating folders
-file-sorter ~/Desktop --no-folders
+# Install dependencies
+pip install -e ".[dev]"
 ```
 
-## Categories
+### Running Tests
 
-The tool recognizes the following file types:
-
-- **Images**: jpg, jpeg, png, gif, bmp, tiff, webp, svg
-- **Documents**: pdf, doc, docx, txt, rtf, odt, md, markdown
-- **Spreadsheets**: xls, xlsx, csv
-- **Presentations**: ppt, pptx, odp
-- **Archives**: zip, rar, 7z, tar, gz, bz2, xz
-- **Audio**: mp3, wav, flac, aac, ogg, m4a
-- **Video**: mp4, mkv, avi, mov, wmv, flv, webm
-- **Code**: py, js, ts, html, css, java, c, cpp, h, cs, php, rb, go, rs, sh, json, xml, yaml, yml
-- **Fonts**: ttf, otf, woff, woff2
-- **Executables**: exe, msi, app
-- **Other**: Any extension not listed above
-- **no_extension**: Files without an extension
+```bash
+pytest
+```
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License - see [LICENSE](LICENSE) file for details.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
-## Author
+## Contact
 
-Bruce Fang
+Bruce Fang - henshao.fang@outlook.com
+
+Project Link: https://github.com/brucestudios/jekyll-content-optimizer
