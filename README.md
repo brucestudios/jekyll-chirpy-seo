@@ -1,64 +1,58 @@
-# Jekyll Content Optimizer
+# Markdown Utils
 
-A CLI tool to optimize Jekyll site content including images, HTML, CSS, and JavaScript.
+A Python package providing useful Markdown extensions for bloggers and writers.
 
 ## Features
 
-- Image compression and format conversion
-- HTML minification
-- CSS and JavaScript minification
-- Asset fingerprinting for cache busting
-- Jekyll integration via plugins or command line
+- **Footnote Extension**: Add footnote support to your Markdown documents
+- **Task List Extension**: GitHub-style task lists in Markdown
+- Easy to use with standard Markdown processors
 
 ## Installation
 
 ```bash
-pip install jekyll-content-optimizer
+pip install markdown-utils
 ```
 
 ## Usage
 
-```bash
-# Optimize entire site
-jekyll-content-optimizer optimize --source ./_site --output ./_site-optimized
+### Footnote Extension
 
-# Watch for changes and optimize incrementally
-jekyll-content-optimizer watch --source ./_site --output ./_site-optimized
+```python
+import markdown
+from markdown_utils.extensions.footnote import FootnoteExtension
+
+text = """
+This is some text with a footnote.[^1]
+
+[^1]: This is the footnote content.
+"""
+
+html = markdown.markdown(text, extensions=[FootnoteExtension()])
+```
+
+### Task List Extension
+
+```python
+import markdown
+from markdown_utils.extensions.tasklist import TaskListExtension
+
+text = """
+- [x] Completed task
+- [ ] Incomplete task
+"""
+
+html = markdown.markdown(text, extensions=[TaskListExtension()])
 ```
 
 ## Development
 
-### Setup
+To install in development mode:
 
 ```bash
-# Clone the repository
-git clone https://github.com/brucestudios/jekyll-content-optimizer.git
-cd jekyll-content-optimizer
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate
-
-# Install dependencies
-pip install -e ".[dev]"
-```
-
-### Running Tests
-
-```bash
-pytest
+pip install -e .
 ```
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details.
-
-## Contributing
-
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details.
-
-## Contact
-
-Bruce Fang - henshao.fang@outlook.com
-
-Project Link: https://github.com/brucestudios/jekyll-content-optimizer
+MIT
